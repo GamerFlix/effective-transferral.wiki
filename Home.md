@@ -9,7 +9,7 @@ The following script would exclude the first effect on the item from being trans
 
 `const item=game.items.getName("Mage Armor") // Gets the item from the sidebar`
 
-`let effect=Array.from(item.effects)[0]//Converts the effect map to an array and gets the first effect`
+`let effect=Array.from(item.effects)[0] //Converts the effect map to an array and gets the first effect`
 
 `await ET.setButtonBlock(effect,true) // Disables the effect for transfer via the "Transfer Effects" button.`
 
