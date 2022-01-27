@@ -5,11 +5,11 @@ You can exclude effects from being eligible for transfer via the dialogue prompt
 This is done by calling the `ET.setChatBlock(ActiveEffect,boolean)` and `ET.setButtonBlock(ActiveEffect,boolean)` functions respectively. A value of true excludes the effect from transfer. Note that as usual you can not update effects embedded in items owned by an actor and that these functions are asynchronous.
 
 ### Example usage:
-The following script would exclude the first effect on the item from being transferred by the "Transfer Effect" button.
+The following script would exclude the effect called "Mage Armor" on the item of the same name from being transferred by the "Transfer Effect" button.
 
 `const item=game.items.getName("Mage Armor") // Gets the item from the sidebar`
 
-`let effect=Array.from(item.effects)[0] //Converts the effect map to an array and gets the first effect`
+`const effect= item.effects.find( e => e.data.label === "Mage Armor") //Gets the effect labeled "Mage Armor" from the item`
 
 `await ET.setButtonBlock(effect,true) // Disables the effect for transfer via the "Transfer Effects" button.`
 
