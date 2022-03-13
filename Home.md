@@ -18,7 +18,7 @@ As noted in the readme, should you exclude all effects from being transferred by
 
 To simplify checking whether an effect has been excluded from a relevant transferral method you can use `ET.getChatBlock(ActiveEffect)` and `ET.getButtonBlock(ActiveEffect)`. These will return true, should the effect have been blocked from the respective transferral methods and false should this not be the case.
 
-## Upcoming, not yet released! Initiate effect transfer
+## Initiate effect transfer
 The following methods can be used to apply effects through warpgates mutation system to a token document of your choice.
 ### transferEffects
 Takes a token document, an array of effect data objects and optionally an item name. Then applies effects based on the passed effect data objects to the tokenDocument via warpgate.mutate. Effectively the same as calling ET.packageEffects() and then passing the return to ET.applyPackagedEffects()
