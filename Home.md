@@ -26,7 +26,7 @@ Takes a token document, an array of effect data objects and optionally an item n
 `async ET.transferEffects(tokenDocument,[Array,of,effect,data,objects],itemName_optional))`
 
 Example:
-```
+```js
 let item = actor.items.getName("Cool Item")
 ET.transferEffects(token.document,item.effects.map(i=>i.toObject(),item.data.name))
 ```
@@ -37,11 +37,12 @@ Takes an array of effect data objects and returns an update object warpgate.muta
 
 Example:
 ```js
-const updates=ET.packageEffects(item.effects.map(i=>i.toObject())
+const item=token.actor.items.getName("Cool Item")
+const updates=ET.packageEffects(item.effects.map(i=>i.toObject()))
 await warpgate.mutate(token.document,
             updates,
             {},
-            {name:`${itemName}`,
+            {name:`${item.name}`,
             description: `${game.user.name} is applying effects to ${token.document.name}`,
             comparisonKeys: {ActiveEffect: 'label'}
             })
@@ -55,6 +56,7 @@ Takes a token document, an updates object (like the one returned by ET.packageEf
 
 Example:
 ```js
-const updates=ET.packageEffects(actor.effects.map(i=>i.toObject())
+const item=token.actor.items.getName("Cool Item")
+const updates=ET.packageEffects(item.effects.map(i=>i.toObject()))
 await ET.applyPackagedEffects(token.document,updates,"Cool item!")
 ```
