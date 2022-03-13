@@ -24,6 +24,7 @@ The following methods can be used to apply effects through warpgates mutation sy
 Takes a token document, an array of effect data objects and optionally an item name. Then applies effects based on the passed effect data objects to the tokenDocument via warpgate.mutate. Effectively the same as calling ET.packageEffects() and then passing the return to ET.applyPackagedEffects()
 
 `async ET.transferEffects(tokenDocument,[Array,of,effect,data,objects],itemName_optional))`
+
 Example:
 ```
 let item = actor.items.getName("Cool Item")
@@ -33,6 +34,7 @@ ET.transferEffects(token.document,item.effects.map(i=>i.toObject(),item.data.nam
 Takes an array of effect data objects and returns an update object warpgate.mutate() or ET.applyPackagedEffects() accept.
 
 `ET.packageEffects([Array,of,effect,data,objects])`
+
 Example:
 ```js
 const updates=ET.packageEffects(item.effects.map(i=>i.toObject())
@@ -48,7 +50,9 @@ await warpgate.mutate(token.document,
 ### applyPackagedEffects
 A preconfigured warpgate.mutate() that is also used internally.
 Takes a token document, an updates object (like the one returned by ET.packageEffects()), and optionally an item name for the mutation's description and name 
+
 `async ET.applyPackagedEffects(tokenDocument,updates_see_above,itemName_optional)`
+
 Example:
 ```js
 const updates=ET.packageEffects(actor.effects.map(i=>i.toObject())
