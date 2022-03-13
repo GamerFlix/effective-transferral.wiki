@@ -22,6 +22,7 @@ To simplify checking whether an effect has been excluded from a relevant transfe
 The following methods can be used to apply effects through warpgates mutation system to a token document of your choice.
 ### transferEffects
 Takes a token document, an array of effect data objects and optionally an item name. Then applies effects based on the passed effect data objects to the tokenDocument via warpgate.mutate. Effectively the same as calling ET.packageEffects() and then passing the return to ET.applyPackagedEffects()
+
 `async ET.transferEffects(tokenDocument,[Array,of,effect,data,objects],itemName_optional))`
 Example:
 ```
@@ -30,6 +31,8 @@ ET.transferEffects(token.document,item.effects.map(i=>i.toObject(),item.data.nam
 ```
 ### packageEffects
 Takes an array of effect data objects and returns an update object warpgate.mutate() or ET.applyPackagedEffects() accept.
+
+`ET.packageEffects([Array,of,effect,data,objects])`
 Example:
 ```js
 const updates=ET.packageEffects(item.effects.map(i=>i.toObject())
