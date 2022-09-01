@@ -2,7 +2,7 @@
 
 ## Block effect transfer
 You can exclude effects from being eligible for transfer by Effective Transferral. 
-This is done by calling the `async ET.setChatBlock(ActiveEffect,boolean)`, `async setDisplayCardBlock(ActiveEffect, boolean)` and `async ET.setButtonBlock(ActiveEffect,boolean)` functions to block transfer via rolling the item, the button on the chat card, and the button in the item header, respectively. A value of true excludes the effect from transfer. Note that as usual you can not update effects embedded in items owned by an actor and that these functions are asynchronous.
+This is done by calling the `async ET.setChatBlock(ActiveEffect,boolean)`, `async ET.setDisplayCardBlock(ActiveEffect, boolean)` and `async ET.setButtonBlock(ActiveEffect,boolean)` functions to block transfer via rolling the item, the button on the chat card, and the button in the item header, respectively. A value of true excludes the effect from transfer. Note that as usual you can not update effects embedded in items owned by an actor and that these functions are asynchronous.
 
 ### Example usage:
 The following script would exclude the effect called "Mage Armor" on the item of the same name from being transferred by the "Transfer Effect" button.
