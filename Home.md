@@ -3,6 +3,12 @@
 ## Information on transferred effects
 All effects directly transferred by Effective Transferral have an object `castData` in its flag scope. This object holds two values keyed `origin` and `castLevel`. Origin is the uuid of the item the transferred effects originate from while castLevel is the level of the item the effects originate from. In case of upcasted items castLevel reflects the upcasting in its level. In the case where items do not have a level castLevel will be `undefined`.
 
+## Skip effect transfer on item use
+As of 1.3.9 when calling item.use() via macro an optional argument can be passed to not have the use of the item trigger an effect transfer.
+```js
+await item.use({}, {ignoreET: true});
+```
+
 ## Block effect transfer
 You can exclude effects from being eligible for transfer by Effective Transferral. 
 This is done by calling the `async ET.setChatBlock(ActiveEffect,boolean)`, `async ET.setDisplayCardBlock(ActiveEffect, boolean)` and `async ET.setButtonBlock(ActiveEffect,boolean)` functions to block transfer via rolling the item, the button on the chat card, and the button in the item header, respectively. A value of true excludes the effect from transfer. Note that as usual you can not update effects embedded in items owned by an actor and that these functions are asynchronous.
